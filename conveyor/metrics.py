@@ -48,7 +48,11 @@ class Metrics:
         self.window_s = window_s
         self.has_scale = has_scale
         self._counts: deque[float] = deque()
-        self._speeds: deque[float] = deque(maxlen=40)     # px/s of counted items
+        # (t, px/s) of counted items. Timestamped, because an object-speed
+        # figure must age out: when the line empties or the belt stops, a
+        # median over the last N crossings whenever they happened keeps
+        # displaying a live-looking number for something no longer there.
+        self._speeds: deque[tuple[float, float]] = deque(maxlen=40)
         self._belt_hist: deque[float] = deque(maxlen=240)
         self._proc_fps = 0.0
         self._lat = 0.0
@@ -59,7 +63,7 @@ class Metrics:
         for ev in events:
             self._counts.append(t)
             if ev.speed_px_s > 0:
-                self._speeds.append(ev.speed_px_s)
+                self._speeds.append((ev.t, ev.speed_px_s))
 
     def on_timing(self, dt_s: float) -> None:
         inst = 1.0 / max(dt_s, 1e-6)
@@ -81,7 +85,12 @@ class Metrics:
     def build(self, *, t, frame, belt, counter, tracks, calib, flags) -> Snapshot:
         self._belt_hist.append(belt.px_s)
 
-        obj_px = float(np.median(self._speeds)) if self._speeds else None
+        while self._speeds and t - self._speeds[0][0] > self.window_s:
+            self._speeds.popleft()
+        recent = [v for _, v in self._speeds]
+        # No live cargo means there is nothing to report, whatever was measured
+        # a moment ago.
+        obj_px = float(np.median(recent)) if (recent and tracks) else None
         slip = None
         if obj_px is not None and abs(belt.px_s) > 1e-6 and not belt.stopped:
             slip = 100.0 * (abs(obj_px) - abs(belt.px_s)) / abs(belt.px_s)

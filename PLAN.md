@@ -1,5 +1,30 @@
 # Plan of action
 
+## Short version
+
+1. **Measure the belt from its own surface, not its cargo** — object speed and
+   belt speed must be independent, because the difference between them (slip)
+   is the diagnostic the plant actually wants.
+2. **Fuse three estimators, weighted by confidence** — sparse optical flow,
+   phase correlation, and correlation along the travel axis. They fail in
+   different conditions, so no single one is trusted alone.
+3. **Make confidence hard to fool** — a confident wrong number is worse on a
+   factory floor than a missing one, so "everything agrees nothing is moving"
+   must score low, and the system must be willing to say it does not know.
+4. **Size detection to the hardware** — MOG2 background subtraction by default
+   (sub-millisecond, no GPU, no training data), ONNX behind the same interface
+   for lines that need it.
+5. **Treat touching objects as the core counting problem**, and require visible
+   evidence for every cut, so mixed product sizes are not sliced up.
+6. **Exploit that it is a conveyor** — one direction, near-constant speed, no
+   reversing. Tracks are born at belt velocity and coast at it through
+   occlusions.
+7. **Validate on a synthetic bench with exact ground truth, demonstrate on real
+   footage** — and check the real footage against detector-free references,
+   since found clips come with no truth.
+
+---
+
 ## The problem, restated
 
 A fixed camera watches a belt. Produce three live numbers — **how many objects

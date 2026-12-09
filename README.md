@@ -221,6 +221,22 @@ python tools/slitscan.py data/footage/conveyor_cctv.mp4 --mode along
 
 ---
 
+## Sample frames
+
+`docs/frames/` — the hard cases the brief names, each a real frame of output:
+
+| frame | what it shows |
+|---|---|
+| `bench_01_normal_running.png` | steady running, all three numbers live |
+| `bench_02_touching_objects.png` | flush-touching items separated and counted individually |
+| `bench_03_belt_dead_stop.png` | belt stopped: `STOPPED` in red, `BELT STOPPED` flag, object speed blanked to `--` because nothing is on the line |
+| `bench_04_lamp_dropout.png` | illumination at 0.62x, estimate holding |
+| `bench_05_flare.png` | 1.45x flare, estimate holding |
+| `cctv_*.png` | the real parcel line at three points in the run |
+
+The dead-stop frame is the one to look at. Every number on it either reports a
+measurement or admits it has none; nothing on the bar is stale.
+
 ## Demo videos
 
 | file | what it shows |
