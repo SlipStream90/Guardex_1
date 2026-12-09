@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+out/*.jsonl
+out/*.json
+data/footage/_candidates*/
+data/footage/*.webm
+data/synthetic/*.mp4
+data/footage/conveyor_demo.mp4
+out/demo_synthetic.mp4
+out/slit_cross.png

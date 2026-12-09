@@ -1,0 +1,56 @@
+{
+  "source": {
+    "path": "data/footage/conveyor_cctv.mp4",
+    "target_long_side": 960,
+    "threaded": false
+  },
+  "roi": {
+    "polygon": [
+      [
+        0.44,
+        0.7
+      ],
+      [
+        0.78,
+        0.69
+      ],
+      [
+        0.78,
+        0.828
+      ],
+      [
+        0.44,
+        0.838
+      ]
+    ],
+    "exclude": []
+  },
+  "calib": {
+    "mm_per_px": 0.0
+  },
+  "belt": {
+    "static_var": 24.0,
+    "cargo_fallback": true,
+    "min_conf": 0.25
+  },
+  "detect": {
+    "var_threshold": 30.0,
+    "learning_rate": 0.005,
+    "directional_close": true,
+    "close_along": 27,
+    "close_across": 7,
+    "min_area_frac": 0.0017,
+    "ref_long_side": 854
+  },
+  "track": {
+    "max_dist_px": 95.0,
+    "max_age": 22
+  },
+  "count": {
+    "line_pos": 0.5
+  },
+  "out": {
+    "window": false,
+    "print_every": 80
+  }
+}

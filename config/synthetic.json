@@ -1,0 +1,45 @@
+{
+  "source": {
+    "path": "data/synthetic/bench.mp4",
+    "target_long_side": 960,
+    "threaded": false
+  },
+  "roi": {
+    "polygon": [
+      [
+        0.0,
+        0.278
+      ],
+      [
+        1.0,
+        0.278
+      ],
+      [
+        1.0,
+        0.833
+      ],
+      [
+        0.0,
+        0.833
+      ]
+    ]
+  },
+  "calib": {
+    "mm_per_px": 2.0
+  },
+  "belt": {
+    "static_var": 14.0
+  },
+  "detect": {
+    "close_along": 19,
+    "close_across": 9,
+    "min_area_frac": 0.0017
+  },
+  "count": {
+    "line_pos": 0.6
+  },
+  "out": {
+    "window": false,
+    "print_every": 150
+  }
+}
